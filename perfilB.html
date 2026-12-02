@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi Perfil | Sebastián Grillo</title>
+
+    <style>
+
+        /* ESTILOS GENERALES */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #10101d;
+            color: white;
+        }
+
+        /* MENU */
+
+        header {
+            background: #171729;
+            padding: 22px 8%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+        }
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #a78bfa;
+        }
+
+        /* PERFIL */
+
+        .mi-perfil {
+            padding: 80px 8%;
+        }
+
+        .perfil-contenedor {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 45px;
+        }
+
+        /* TARJETA PERSONAL */
+
+        .perfil-foto {
+            background: linear-gradient(145deg, #29204b, #1c1c30);
+            border: 1px solid #49406b;
+            padding: 40px 25px;
+            border-radius: 22px;
+            text-align: center;
+            height: fit-content;
+            animation: aparecer 1s ease;
+        }
+
+        .avatar {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #a78bfa, #6243bd);
+            font-size: 45px;
+            font-weight: bold;
+            box-shadow: 0 0 35px #a78bfa55;
+            animation: flotar 3s infinite ease-in-out;
+        }
+
+        .perfil-foto h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .edad {
+            color: #b7b7c8;
+            margin-bottom: 20px;
+        }
+
+        .estado {
+            color: #78e4a0;
+            font-size: 13px;
+        }
+
+        /* INFORMACION */
+
+        .perfil-info {
+            animation: aparecer 1.2s ease;
+        }
+
+        .etiqueta {
+            color: #a78bfa;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .perfil-info h1 {
+            font-size: 42px;
+            margin: 20px 0;
+        }
+
+        .perfil-info h1 span {
+            color: #a78bfa;
+        }
+
+        .presentacion {
+            color: #b7b7c8;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        /* AFICIONES */
+
+        .gustos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 35px;
+        }
+
+        .gusto {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            padding: 22px;
+            border-radius: 15px;
+            background: #1c1c30;
+            border: 1px solid #34334d;
+            transition: 0.4s;
+        }
+
+        .gusto:hover {
+            transform: translateY(-8px);
+            border-color: #a78bfa;
+            box-shadow: 0 10px 25px #9270f522;
+        }
+
+        .gusto span {
+            font-size: 30px;
+        }
+
+        .gusto h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #c4b5fd;
+        }
+
+        .gusto p {
+            color: #aaaabd;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* FRASE */
+
+        .frase {
+            margin-top: 35px;
+            padding: 25px;
+            background: #29204b;
+            border-left: 4px solid #a78bfa;
+            border-radius: 10px;
+            color: #d7caff;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* PIE DE PAGINA */
+
+        footer {
+            background: #0c0c16;
+            text-align: center;
+            padding: 35px;
+            color: #9292a5;
+        }
+
+        footer span {
+            color: #a78bfa;
+        }
+
+        /* ANIMACIONES */
+
+        @keyframes flotar {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* MOVILES */
+
+        @media (max-width: 800px) {
+
+            .perfil-contenedor {
+                grid-template-columns: 1fr;
+            }
+
+            .gustos {
+                grid-template-columns: 1fr;
+            }
+
+            .perfil-info h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MENU DE NAVEGACION -->
+
+    <header>
+
+        <nav>
+
+            <h2 class="logo">STUDY<span>FLOW.</span></h2>
+
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="#perfil">Mi perfil</a></li>
+                <li><a href="#aficiones">Aficiones</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MI PERFIL -->
+
+    <section class="mi-perfil" id="perfil">
+
+        <div class="perfil-contenedor">
+
+            <!-- DATOS PERSONALES -->
+
+            <div class="perfil-foto">
+
+                <div class="avatar">
+                    SG
+                </div>
+
+                <h2>Sebastián Grillo</h2>
+
+                <p class="edad">21 años | Estudiante</p>
+
+                <span class="estado">
+                    ● Siempre mejorando
+                </span>
+
+            </div>
+
+
+            <!-- PRESENTACION -->
+
+            <div class="perfil-info">
+
+                <span class="etiqueta">
+                    CONÓCEME UN POCO MÁS
+                </span>
+
+                <h1>
+                    ¡Hola! Soy <span>Sebastián</span> 👋
+                </h1>
+
+                <p class="presentacion">
+
+                    Soy una persona activa, curiosa y con muchas
+                    ganas de aprender cosas nuevas. Me gusta
+                    disfrutar de mi tiempo libre, conocer gente
+                    y ponerme objetivos que me ayuden a mejorar
+                    cada día.
+
+                </p>
+
+                <p class="presentacion">
+
+                    Me apasionan los videojuegos, especialmente
+                    los competitivos, y también disfruto mucho
+                    del gimnasio. Me gusta superarme, cuidar mi
+                    físico y mantenerme motivado para conseguir
+                    nuevos retos.
+
+                </p>
+
+
+                <!-- AFICIONES -->
+
+                <div class="gustos" id="aficiones">
+
+                    <div class="gusto">
+
+                        <span>🎮</span>
+
+                        <div>
+                            <h3>Videojuegos</h3>
+
+                            <p>
+                                Me encantan los juegos competitivos,
+                                especialmente VALORANT.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="gusto">
+
+                        <span>💪</span>
+
+                        <div>
+                            <h3>Gimnasio</h3>
+
+                            <p>
+                                Entrenar, ganar fuerza y mejorar
+                                físicamente es parte de mi rutina.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="gusto">
+
+                        <span>❤️</span>
+
+                        <div>
+                            <h3>Vida social</h3>
+
+                            <p>
+                                Me gusta conocer chicas, salir
+                                con amigos y disfrutar de buenos momentos.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="gusto">
+
+                        <span>🎧</span>
+
+                        <div>
+                            <h3>Música</h3>
+
+                            <p>
+                                Escuchar música mientras entreno,
+                                juego o simplemente desconecto.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="gusto">
+
+                        <span>💻</span>
+
+                        <div>
+                            <h3>Tecnología</h3>
+
+                            <p>
+                                Me interesa la informática,
+                                la programación y descubrir
+                                nuevas tecnologías.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="gusto">
+
+                        <span>🚀</span>
+
+                        <div>
+                            <h3>Superación personal</h3>
+
+                            <p>
+                                Me gusta aprender, marcarme objetivos
+                                y trabajar para conseguirlos.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FRASE FINAL -->
+
+                <div class="frase">
+
+                    "La mejor versión de mí mismo
+                    todavía está por llegar."
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>STUDY<span>FLOW.</span></h3>
+
+        <p>Aprender nunca había sido tan sencillo.</p>
+
+        <p>© 2026 Study Flow | Sebastián Grillo</p>
+
+    </footer>
+
+</body>
+
+</html>
