@@ -1,0 +1,137 @@
+/* Reset básico y tipografía */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Fondo con animación de degradado suave */
+body {
+    background: linear-gradient(-45deg, #f0f4f8, #d9e2ec, #e2e8f0, #f8fafc);
+    background-size: 400% 400%;
+    animation: fondoAnimado 12s ease infinite;
+    color: #1e293b;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Encabezado con animación de entrada desde arriba */
+.encabezado {
+    background-color: #2563eb;
+    color: white;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    animation: bajarSuave 0.8s ease-out;
+}
+
+.encabezado h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.encabezado p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Contenedor principal en cuadrícula adaptable */
+.contenedor {
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    flex: 1;
+}
+
+/* Estilo y animación inicial de las tarjetas */
+.tarjeta {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid #2563eb;
+    opacity: 0; /* Oculto al inicio para animar la aparición */
+    animation: aparecerArriba 0.7s ease-out forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Retraso escalonado para que aparezcan una tras otra */
+.tarjeta:nth-child(1) { animation-delay: 0.2s; }
+.tarjeta:nth-child(2) { animation-delay: 0.4s; }
+.tarjeta:nth-child(3) { animation-delay: 0.6s; }
+.tarjeta:nth-child(4) { animation-delay: 0.8s; }
+
+/* Efecto interactivo al pasar el ratón (Hover) */
+.tarjeta:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 25px rgba(37, 99, 235, 0.15);
+    border-color: #10b981;
+}
+
+.etiqueta {
+    display: inline-block;
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.tarjeta:hover .etiqueta {
+    background-color: #d1fae5;
+    color: #047857;
+}
+
+.tarjeta h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    color: #0f172a;
+}
+
+/* Pie de página */
+.pie {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #1e293b;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+/* ================= KEYFRAMES (ANIMACIONES) ================= */
+
+@keyframes fondoAnimado {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes bajarSuave {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecerArriba {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
