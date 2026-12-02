@@ -1,51 +1,480 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil de Diego</title>
-    <link rel="stylesheet" href="estilosperfilA.css">
+
+    <title>Mi Perfil | Diego</title>
+
+    <style>
+
+        /* ESTILOS GENERALES */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #10101d;
+            color: white;
+        }
+
+        /* MENU */
+
+        header {
+            background: #171729;
+            padding: 22px 8%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+        }
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #a78bfa;
+        }
+
+        /* PERFIL */
+
+        .mi-perfil {
+            padding: 80px 8%;
+        }
+
+        .perfil-contenedor {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 45px;
+        }
+
+        /* TARJETA PERSONAL */
+
+        .perfil-foto {
+            background: linear-gradient(145deg, #29204b, #1c1c30);
+            border: 1px solid #49406b;
+            padding: 40px 25px;
+            border-radius: 22px;
+            text-align: center;
+            height: fit-content;
+            animation: aparecer 1s ease;
+        }
+
+        .avatar {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #a78bfa, #6243bd);
+            font-size: 45px;
+            font-weight: bold;
+            box-shadow: 0 0 35px #a78bfa55;
+            animation: flotar 3s infinite ease-in-out;
+        }
+
+        .perfil-foto h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .edad {
+            color: #b7b7c8;
+            margin-bottom: 20px;
+        }
+
+        .estado {
+            color: #78e4a0;
+            font-size: 13px;
+        }
+
+        /* INFORMACION */
+
+        .perfil-info {
+            animation: aparecer 1.2s ease;
+        }
+
+        .etiqueta {
+            color: #a78bfa;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .perfil-info h1 {
+            font-size: 42px;
+            margin: 20px 0;
+        }
+
+        .perfil-info h1 span {
+            color: #a78bfa;
+        }
+
+        .presentacion {
+            color: #b7b7c8;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        /* AFICIONES */
+
+        .gustos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 35px;
+        }
+
+        .gusto {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            padding: 22px;
+            border-radius: 15px;
+            background: #1c1c30;
+            border: 1px solid #34334d;
+            transition: 0.4s;
+        }
+
+        .gusto:hover {
+            transform: translateY(-8px);
+            border-color: #a78bfa;
+            box-shadow: 0 10px 25px #9270f522;
+        }
+
+        .gusto span {
+            font-size: 30px;
+        }
+
+        .gusto h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #c4b5fd;
+        }
+
+        .gusto p {
+            color: #aaaabd;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* FRASE */
+
+        .frase {
+            margin-top: 35px;
+            padding: 25px;
+            background: #29204b;
+            border-left: 4px solid #a78bfa;
+            border-radius: 10px;
+            color: #d7caff;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* PIE DE PAGINA */
+
+        footer {
+            background: #0c0c16;
+            text-align: center;
+            padding: 35px;
+            color: #9292a5;
+        }
+
+        footer span {
+            color: #a78bfa;
+        }
+
+        /* ANIMACIONES */
+
+        @keyframes flotar {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* MOVILES */
+
+        @media (max-width: 800px) {
+
+            .perfil-contenedor {
+                grid-template-columns: 1fr;
+            }
+
+            .gustos {
+                grid-template-columns: 1fr;
+            }
+
+            .perfil-info h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+        }
+
+    </style>
+
 </head>
+
 <body>
 
-    <header class="encabezado">
-        <h1>Hola, soy Diego</h1>
-        <p>Aficionado a los videojuegos, editor de vídeo en mis ratos libres y estudiante de programación y frontend en DAM.</p>
+    <!-- MENU DE NAVEGACION -->
+
+    <header>
+
+        <nav>
+
+            <h2 class="logo">STUDY<span>FLOW.</span></h2>
+
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="#perfil">Mi perfil</a></li>
+                <li><a href="#aficiones">Aficiones</a></li>
+            </ul>
+
+        </nav>
+
     </header>
 
-    <main class="contenedor">
-        <!-- Sección Sobre Mí -->
-        <article class="tarjeta">
-            <div class="etiqueta">Sobre mí</div>
-            <h2>Un poco de mi historia</h2>
-            <p>Tengo 19 años y me paso buena parte del día frente al ordenador, ya sea estudiando desarrollo o trasteando con programas nuevos. Me gusta aprender cosas prácticas por mi cuenta y mantenerme siempre ocupado con algún proyecto personal.</p>
-        </article>
 
-        <!-- Sección Videojuegos -->
-        <article class="tarjeta">
-            <div class="etiqueta">Gaming</div>
-            <h2>Mis juegos habituales</h2>
-            <p>Disfruto tanto de los shooters competitivos para echar unas partidas rápidas con amigos como de juegos con buena historia para desconectar los fines de semana. Siempre estoy atento a los nuevos lanzamientos y a cómo optimizar el rendimiento del PC.</p>
-        </article>
+    <!-- MI PERFIL -->
 
-        <!-- Sección Edición de Vídeo -->
-        <article class="tarjeta">
-            <div class="etiqueta">Creación</div>
-            <h2>Edición de vídeo</h2>
-            <p>Empecé montando clips de mis mejores jugadas y poco a poco le fui pillando el gusto al ritmo, los cortes y los efectos de sonido. Suelo trabajar con Premiere y DaVinci Resolve para darle un toque dinámico a cada proyecto.</p>
-        </article>
+    <section class="mi-perfil" id="perfil">
 
-        <!-- Sección Contacto / Proyectos -->
-        <article class="tarjeta">
-            <div class="etiqueta">Actualidad</div>
-            <h2>En qué ando metido</h2>
-            <p>Actualmente intento mejorar mis transiciones y aprender algo de diseño gráfico básico para miniaturas. Si quieres charlar sobre montaje, hardware o echar una partida, siempre estoy disponible por Discordhref="[discord](https://discord.gg/QUctAXsvna)".</p>
-        </article>
-    </main>
+        <div class="perfil-contenedor">
 
-    <footer class="pie">
-        <p>Diego &copy; 2026 — Hecho con HTML5</p>
+            <!-- DATOS PERSONALES -->
+
+            <div class="perfil-foto">
+
+                <div class="avatar">
+                    DG
+                </div>
+
+                <h2>Diego</h2>
+
+                <p class="edad">19 años | Estudiante</p>
+
+                <span class="estado">
+                    ● Creando y aprendiendo
+                </span>
+
+            </div>
+
+
+            <!-- PRESENTACION -->
+
+            <div class="perfil-info">
+
+                <span class="etiqueta">
+                    CONÓCEME UN POCO MÁS
+                </span>
+
+                <h1>
+                    ¡Hola! Soy <span>Diego</span> 👋
+                </h1>
+
+                <p class="presentacion">
+
+                    Soy un chico tranquilo, creativo y siempre con ganas de
+                    trastear con proyectos nuevos. Me gusta aprovechar mi
+                    tiempo libre para aprender cosas por mi cuenta, mejorar
+                    mis habilidades técnicas y pasar buenos ratos con mi gente.
+
+                </p>
+
+                <p class="presentacion">
+
+                    Me apasionan los videojuegos y la edición de vídeo. Disfruto
+                    tanto echando unas partidas con amigos como metiéndome en la
+                    línea de tiempo para montar clips, ajustar el ritmo y darle
+                    buen acabado a cada proyecto.
+
+                </p>
+
+
+                <!-- AFICIONES -->
+
+                <div class="gustos" id="aficiones">
+
+                    <div class="gusto">
+
+                        <span>🎮</span>
+
+                        <div>
+                            <h3>Videojuegos</h3>
+
+                            <p>
+                                Me encantan los shooters competitivos para jugar
+                                en equipo y los juegos con buena historia.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="gusto">
+
+                        <span>🎬</span>
+
+                        <div>
+                            <h3>Edición de vídeo</h3>
+
+                            <p>
+                                Montar jugadas, cuidar los cortes, el sonido y
+                                probar efectos nuevos en cada edición.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="gusto">
+
+                        <span>💻</span>
+
+                        <div>
+                            <h3>Tecnología y PC</h3>
+
+                            <p>
+                                Me interesa el hardware, el desarrollo web y
+                                optimizar siempre el rendimiento de mi equipo.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="gusto">
+
+                        <span>🎧</span>
+
+                        <div>
+                            <h3>Música</h3>
+
+                            <p>
+                                Escuchar música mientras edito, estudio o
+                                simplemente para desconectar un rato.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="gusto">
+
+                        <span>🍻</span>
+
+                        <div>
+                            <h3>Salir con amigos</h3>
+
+                            <p>
+                                Desconectar de las pantallas, quedar a tomar
+                                algo y echar unas risas el fin de semana.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="gusto">
+
+                        <span>🚀</span>
+
+                        <div>
+                            <h3>Nuevos proyectos</h3>
+
+                            <p>
+                                Seguir mejorando mis ediciones, aprender diseño
+                                gráfico y marcarme nuevas metas.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FRASE FINAL -->
+
+                <div class="frase">
+
+                    "Cada proyecto es una excusa para aprender algo nuevo
+                    y hacerlo mejor que el anterior."
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>STUDY<span>FLOW.</span></h3>
+
+        <p>Aprender nunca había sido tan sencillo.</p>
+
+        <p>© 2026 Study Flow | Diego</p>
+
     </footer>
 
 </body>
+
 </html>
